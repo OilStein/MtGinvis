@@ -29,3 +29,20 @@ test('offers a localized printing for review when the language code is missing',
 test('conflicting set codes require review even when one matches all fields', () => {
   expect(match('Sol Ring', '410 CMM EN C21')).toMatchObject({ state: 'review' })
 })
+
+test('uses the language code when localized titles are identical', () => {
+  const versions = ['en', 'de'].map(lang =>
+    ({ name: 'Example', set: 'abc', collector_number: '12', lang }))
+  expect(match('Example', '012/200 ABC DE', versions)).toMatchObject({
+    state: 'accepted', candidate: { lang: 'de' },
+  })
+})
+
+test('conflicting evidence outside the sample catalog still requires review', () => {
+  expect(match('Sol Ring', '410 CMM EN JA').state).toBe('review')
+})
+
+test('a set code beginning with a digit is distinct from the collector number', () => {
+  const card = { name: 'Example', set: '2xm', collector_number: '1', lang: 'en' }
+  expect(match('Example', '001 2XM EN', [card])).toMatchObject({ state: 'accepted', candidate: card })
+})

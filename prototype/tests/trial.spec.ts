@@ -23,4 +23,14 @@ test('the trial log preserves an unresolved webcam attempt across reload and exp
     observed: { name: null, candidate: null, state: 'unreadable' },
     elapsedMs: expect.any(Number),
   })])
+
+  // Pause worker startup on the second scan to exercise the in-flight log.
+  const workerRequest = page.waitForRequest('**/ocr/worker.min.js')
+  await page.route('**/ocr/worker.min.js', () => {})
+  await page.getByRole('button', { name: 'Start camera' }).click()
+  await page.getByLabel('Expected printing').selectOption({ label: 'Sol Ring · C21 · #263 · EN' })
+  await page.getByRole('button', { name: 'Scan card' }).click()
+  await workerRequest
+  await expect(page.getByRole('button', { name: 'Export JSON' })).toBeDisabled()
+  await expect(page.getByRole('button', { name: 'Clear trial log' })).toBeDisabled()
 })

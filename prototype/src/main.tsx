@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Camera, CameraOff, CheckCircle2, Clock3, Focus, Play, ScanLine, ShieldCheck } from 'lucide-react'
 import { snapshot, startCamera, stopCamera } from './camera'
@@ -18,7 +18,7 @@ function Result({ attempt, busy }: { attempt?: Attempt; busy: boolean }) {
   const observed = attempt?.observed
   const state = observed?.state
   const card = observed?.candidate
-  const labels: Record<string, string> = {
+  const labels: Record<Attempt['observed']['state'], string> = {
     accepted: 'Accepted', review: 'Needs review', unreadable: 'Unreadable · Needs review',
     timeout: 'Timed out · Needs review', error: 'OCR failed · Needs review',
   }
@@ -58,29 +58,26 @@ function Scanner() {
   const log = useTrialLog()
 
   useEffect(() => { drawSample(canvas.current!, sample) }, [sample])
+
+  const closeCamera = useCallback(() => {
+    stopCamera(video.current!)
+    setLive(false)
+    setExpectedIndex('')
+  }, [])
+
   useEffect(() => {
     const preview = video.current!
-    function stop() {
-      stopCamera(preview)
-      setLive(false)
-      setExpectedIndex('')
-    }
-    window.addEventListener('pagehide', stop)
+    window.addEventListener('pagehide', closeCamera)
     return () => {
-      window.removeEventListener('pagehide', stop)
+      window.removeEventListener('pagehide', closeCamera)
       stopCamera(preview)
     }
-  }, [])
+  }, [closeCamera])
 
   async function toggleCamera() {
     setError('')
     setAttempt(undefined)
-    setExpectedIndex('')
-    if (live) {
-      stopCamera(video.current!)
-      setLive(false)
-      return
-    }
+    if (live) return closeCamera()
     setOpening(true)
     try {
       await startCamera(video.current!)
@@ -154,7 +151,7 @@ function Scanner() {
         <Result attempt={attempt} busy={busy} />
       </div>
     </div>
-    <div className="mt-4"><TrialLog {...log} /></div>
+    <fieldset className="mt-4" disabled={busy}><TrialLog {...log} /></fieldset>
     <footer className="muted">Recognition prototype · {printings.length} Scryfall records · Camera frames stay on your device</footer>
   </main>
 }
