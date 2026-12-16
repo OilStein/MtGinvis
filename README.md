@@ -12,7 +12,7 @@ From the repository root, generate a password once and keep it for the life of t
 (umask 077; set -C; printf 'MSSQL_SA_PASSWORD=Local1!%s\n' "$(openssl rand -hex 24)" > .env)
 docker compose build app
 docker compose up -d
-curl --retry 30 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8080/api/health
+curl --retry 30 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8080/api/health
 ```
 
 Open [MTG Inventory](http://127.0.0.1:8080). The API returns `{"status":"ready"}` when it can connect and finds no pending migrations. Inspect startup failures with `docker compose logs app db`. Set `APP_PORT` in `.env` to change the loopback port. SQL Server has no published host port.
