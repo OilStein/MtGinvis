@@ -1,0 +1,41 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+appsettings.*.local.json
+*.pfx
+*.p12
+*.key
+
+# Node, Vite and TypeScript
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# .NET
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Test output and logs
+TestResults/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local SQL Server data and backups
+*.mdf
+*.ndf
+*.ldf
+*.bak
+*.bacpac
+
+# Editors and operating systems
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
