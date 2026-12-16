@@ -1,0 +1,127 @@
+[
+  {
+    "name": "Sol Ring",
+    "set": "cmm",
+    "collector_number": "410",
+    "lang": "en"
+  },
+  {
+    "name": "Sol Ring",
+    "printed_name": "Sonnenring",
+    "set": "cmm",
+    "collector_number": "410",
+    "lang": "de"
+  },
+  {
+    "name": "Sol Ring",
+    "printed_name": "Anillo solar",
+    "set": "cmm",
+    "collector_number": "410",
+    "lang": "es"
+  },
+  {
+    "name": "Jeweled Lotus",
+    "set": "cmm",
+    "collector_number": "396",
+    "lang": "en"
+  },
+  {
+    "name": "Jeweled Lotus",
+    "printed_name": "Juwelenlotus",
+    "set": "cmm",
+    "collector_number": "396",
+    "lang": "de"
+  },
+  {
+    "name": "Ruby Medallion",
+    "set": "cmm",
+    "collector_number": "405",
+    "lang": "en"
+  },
+  {
+    "name": "Lightning Greaves",
+    "set": "cmm",
+    "collector_number": "398",
+    "lang": "en"
+  },
+  {
+    "name": "Arcane Signet",
+    "set": "cmm",
+    "collector_number": "367",
+    "lang": "en"
+  },
+  {
+    "name": "Spectral Searchlight",
+    "set": "cmm",
+    "collector_number": "411",
+    "lang": "en"
+  },
+  {
+    "name": "Myr Sire",
+    "set": "cmm",
+    "collector_number": "400",
+    "lang": "en"
+  },
+  {
+    "name": "Swiftfoot Boots",
+    "set": "clb",
+    "collector_number": "339",
+    "lang": "en"
+  },
+  {
+    "name": "Sol Ring",
+    "set": "c21",
+    "collector_number": "263",
+    "lang": "en"
+  },
+  {
+    "name": "Sol Ring",
+    "set": "cmr",
+    "collector_number": "472",
+    "lang": "en"
+  },
+  {
+    "name": "Soul Net",
+    "set": "lea",
+    "collector_number": "270",
+    "lang": "en"
+  },
+  {
+    "name": "Lightning Bolt",
+    "set": "m11",
+    "collector_number": "149",
+    "lang": "en"
+  },
+  {
+    "name": "Lightning Bolt",
+    "set": "m10",
+    "collector_number": "146",
+    "lang": "en"
+  },
+  {
+    "name": "Lightning Bolt",
+    "printed_name": "Foudre",
+    "set": "m11",
+    "collector_number": "149",
+    "lang": "fr"
+  },
+  {
+    "name": "Lightning Bolt",
+    "printed_name": "Blitzschlag",
+    "set": "m11",
+    "collector_number": "149",
+    "lang": "de"
+  },
+  {
+    "name": "Ugin, the Spirit Dragon",
+    "set": "m21",
+    "collector_number": "1",
+    "lang": "en"
+  },
+  {
+    "name": "Skyscanner",
+    "set": "m21",
+    "collector_number": "238",
+    "lang": "en"
+  }
+]

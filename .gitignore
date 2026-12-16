@@ -13,6 +13,7 @@ node_modules/
 dist/
 .vite/
 *.tsbuildinfo
+/prototype/public/ocr/
 
 # .NET
 [Bb]in/
