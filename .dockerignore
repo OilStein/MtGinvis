@@ -1,0 +1,9 @@
+**
+!web/package*.json
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/src/**
+!api/*.csproj
+!api/*.cs
+!api/Migrations/**

@@ -14,9 +14,11 @@ Give developers one reproducible way to start the application and keep durable d
 
 ## Acceptance criteria
 
-- [ ] Build React with TypeScript, Vite and Tailwind CSS. Serve the built assets and ASP.NET Core API from one Docker image.
-- [ ] Use EF Core with the SQL Server provider and repeatable migrations. Docker Compose starts the app with a separate SQL-compatible development database.
-- [ ] Document build, configuration, migration, test and startup commands. Keep credentials outside the image and repository.
-- [ ] Smoke-test the UI, API and database from a clean start. Recreate the application container and verify persisted test data survives.
+- [x] Build React with TypeScript, Vite and Tailwind CSS. Serve the built assets and ASP.NET Core API from one Docker image.
+- [x] Use EF Core with the SQL Server provider and repeatable migrations. Docker Compose starts the app with a separate SQL-compatible development database.
+- [x] Document build, configuration, migration, test and startup commands. Keep credentials outside the image and repository.
+- [x] Smoke-test the UI, API and database from a clean start. Recreate the application container and verify persisted test data survives.
 
 ## Comments
+
+2026-12-16 — The owner deferred the physical trial (#02) and authorized #03 independently. The [smoke test](../../../scripts/smoke.sh) passed from an empty SQL Server volume, including migration history, browser and API checks, and a persisted row after application replacement. See the [local setup](../../../README.md).
