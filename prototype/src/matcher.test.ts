@@ -46,3 +46,9 @@ test('a set code beginning with a digit is distinct from the collector number', 
   const card = { name: 'Example', set: '2xm', collector_number: '1', lang: 'en' }
   expect(match('Example', '001 2XM EN', [card])).toMatchObject({ state: 'accepted', candidate: card })
 })
+
+test('a localized back face resolves to its physical printing', () => {
+  const card = { name: 'Front // Back', faces: [{ name: 'Back', printed_name: 'Rückseite' }],
+    lang: 'de', set: 'abc', collector_number: '13a' }
+  expect(match('Rückseite', '013A ABC DE', [card])).toMatchObject({ state: 'accepted', candidate: card })
+})

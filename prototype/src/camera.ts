@@ -1,4 +1,4 @@
-export async function startCamera(video: HTMLVideoElement) {
+export async function startCamera(video: HTMLVideoElement, deviceId?: string) {
   if (!window.isSecureContext) {
     throw new Error('Use trusted HTTPS on your phone or localhost on this computer to enable camera access.')
   }
@@ -8,7 +8,7 @@ export async function startCamera(video: HTMLVideoElement) {
   try {
     video.srcObject = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+      video: { ...(deviceId ? { deviceId: { exact: deviceId } } : { facingMode: { ideal: 'environment' } }), width: { ideal: 1920 }, height: { ideal: 1080 } },
     })
     await video.play()
   } catch (error) {
@@ -16,7 +16,7 @@ export async function startCamera(video: HTMLVideoElement) {
     if (error instanceof DOMException && error.name === 'NotAllowedError') {
       throw new Error('Camera permission denied. Allow camera access in site and device settings, then try again.')
     }
-    throw new Error('Camera unavailable. Connect a webcam or close other apps using the camera, then try again.')
+    throw new Error('Camera unavailable. Connect a webcam or close other apps using the camera, then try again. ' + String(error))
   }
 }
 

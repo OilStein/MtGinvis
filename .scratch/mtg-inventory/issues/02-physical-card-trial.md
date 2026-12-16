@@ -6,7 +6,7 @@ Type: research
 
 Milestone: 1
 
-Blocked by: 01
+Blocked by: 01, 01A
 
 Use the prototype with physical cards and a real phone. Record a reproducible report alongside this ticket to guide the decision on recognition.
 
@@ -20,3 +20,5 @@ Use the prototype with physical cards and a real phone. Record a reproducible re
 - [ ] Report misses and the next experiment if a target is missed. Separate measured results from estimates and document whether to proceed or revise the approach.
 
 ## Comments
+
+[Full catalog trial guide](../../../prototype/TRIAL.md) · Verify each known answer against the physical copy after capture using [01A](01A-full-catalog-trial.md). Keep the original result. Distinguish Mac OCR with an iPhone webcam from OCR in iPhone Safari.

@@ -1,3 +1,4 @@
+import { catalog } from './catalog.ts'
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -23,6 +24,6 @@ const https = process.env.PHONE_CERT && process.env.PHONE_KEY ? {
 } : undefined
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), { name: 'stage-ocr', config: stageOCR }],
+  plugins: [{ name: 'catalog', configureServer: catalog, configurePreviewServer: catalog }, react(), tailwindcss(), { name: 'stage-ocr', config: stageOCR }],
   preview: { https },
 })

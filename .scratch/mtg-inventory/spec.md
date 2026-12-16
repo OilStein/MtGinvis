@@ -173,7 +173,8 @@ Follow the numbered dependencies in each ticket. The physical trial in ticket 02
 | Milestone | Ticket | Blocked by |
 | --- | --- | --- |
 | 1 | [01 · Prototype camera recognition in the browser](issues/01-ocr-prototype.md) | — |
-| 1 | [02 · Measure recognition on 100 physical cards](issues/02-physical-card-trial.md) | 01 |
+| 1 | [01A · Full catalog recognition trial](issues/01A-full-catalog-trial.md) | 01 |
+| 1 | [02 · Measure recognition on 100 physical cards](issues/02-physical-card-trial.md) | 01, 01A |
 | 2 | [03 · Run the web app and API from one image](issues/03-application-container.md) | 02 |
 | 2 | [04 · Sign in and keep each collection private](issues/04-private-accounts.md) | 03 |
 | 2 | [05 · Build responsive navigation and themes](issues/05-navigation.md) | 04 |

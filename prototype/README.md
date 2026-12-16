@@ -1,6 +1,8 @@
 # Browser card recognition prototype
 
-[Ticket 01](../.scratch/mtg-inventory/issues/01-ocr-prototype.md) covers a single scan. It runs without a server account, a database or access to Scryfall at scan time. The browser requests the OCR worker, WebAssembly and English model from this app's origin. Only the title and lower-left footer go to the local worker. The trial log contains no images.
+For the physical trial, keep [TRIAL.md](TRIAL.md) open. It covers Mac with iPhone Continuity Camera, direct iPhone Safari, verification and export.
+
+[Ticket 01](../.scratch/mtg-inventory/issues/01-ocr-prototype.md) provides the sample scanner. [Ticket 01A](../.scratch/mtg-inventory/issues/01A-full-catalog-trial.md) adds a local paper catalog. The browser runs English Tesseract on the title and footer. Frames stay in the browser. The recognized title and manual search terms go to the local Vite server. No Scryfall requests are needed during scanning. Logs include card metadata and image URLs, with no camera images.
 
 ## Local launch
 
@@ -9,6 +11,7 @@ Use Node.js 24 or 26 and npm. From the repository root, run
 ```sh
 cd prototype
 npm ci
+npm run catalog
 npm run dev -- --host localhost
 ```
 
@@ -37,15 +40,11 @@ PHONE_CERT="$CERT_DIR/phone.pem" PHONE_KEY="$CERT_DIR/phone.key" \
 3. Open `https://192.168.1.23:4173` using the same address you certified. Resolve any certificate warning before proceeding. Allow the LAN connection through the computer's firewall if asked. Stop preview with Ctrl+C after testing.
 4. If camera access fails, check the page uses trusted HTTPS. Plain HTTP on a LAN IP cannot provide the secure context. Allow the site and browser to use the camera in browser and OS settings, close other camera apps and retry.
 
-## Run a physical trial
+## Catalog and trial
 
-1. Prepare the answer key before scanning. [printings.json](src/printings.json) contains 20 reduced paper records from [Scryfall](https://scryfall.com/), including localized titles and repeated names. To cover the trial, add each missing printing and language once, then rebuild and restart preview. Copy `name`, `set`, `collector_number`, `lang` and any `printed_name` from the Scryfall card record (for example [CMM 410 DE](https://api.scryfall.com/cards/cmm/410/de)). Keep set and language codes lowercase and collector numbers as strings. Include other printings of the same card to exercise ambiguity.
-2. Use one browser tab and the same origin throughout. Export any previous log before clearing it. Record the device, browser, sample order, lighting, sleeves, finishes and artwork separately for [ticket 02](../.scratch/mtg-inventory/issues/02-physical-card-trial.md).
-3. Start the camera. Hold one upright card steady, filling the preview edge to edge. Avoid glare. Select **Expected printing** before pressing **Scan card** once. Practice skips logging. The expected selection resets after each logged scan and never influences recognition.
-4. Each logged attempt records its UTC timestamp, expected answer, uncorrected observed name and candidate, state and elapsed milliseconds. Timing starts at capture and includes OCR startup on the first scan. Only `accepted` is automatic. Count `review`, `unreadable`, `error` and `timeout` (15 seconds) as referrals. Keep failed attempts and avoid rescanning for a better result.
-5. Check the count. Use **Export JSON** to download results before clearing site data or changing origin. Attempts persist in local storage when available. Export before closing the page if storage is unavailable.
+Run `npm run catalog` before starting the server to download Scryfall All Cards and index paper records in `.catalog/cards.sqlite`. A successful import replaces the previous snapshot. Restart the server after refreshing. For a previously downloaded compressed JSON Lines export use `npm run catalog -- /path/to/all-cards.jsonl.gz 2026-12-16` with its actual snapshot date. Both Vite development and preview serve the read-only index. Serving dist alone omits the lookup endpoint.
 
-The fixed crops assume modern frames. Tilt, mana symbols, older layouts, alternate art and non-English text can confuse the English model. Matching uses the printed title plus set, number and language evidence. Missing details require review. A title outside the sample catalog may be reported as unreadable. Replay outcomes do not establish physical accuracy or timing.
+[Follow the trial guide](TRIAL.md). Without the index the sample selector remains available for regression checks only. Replay always uses the bundled fixtures. English OCR and fixed crops can miss older layouts, alternate artwork and non-English text even with complete catalog coverage.
 
 ## Verification
 
